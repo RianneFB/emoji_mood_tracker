@@ -9,12 +9,12 @@ class MoodHomePage extends StatefulWidget {
 }
 
 class _MoodHomePageState extends State<MoodHomePage> {
+  String selectedEmoji = "🙂";
+  String selectedMood = "Feeling okay";
+  Color selectedColor = Colors.purple.shade50;
+
   @override
   Widget build(BuildContext context) {
-
-    String selectedEmoji = "🙂";
-    String selectedMood = "Feeling okay";
-
     final List<Map<String, String>> moods = [
       {"emoji": "😀", "mood": "Happy"},
       {"emoji": "😢", "mood": "Sad"},
@@ -24,17 +24,34 @@ class _MoodHomePageState extends State<MoodHomePage> {
       {"emoji": "😌", "mood": "Calm"},
     ];
 
+    final Map<String, Color> moodColors = {
+      "Happy": Colors.lightGreen, 
+      "Sad": Colors.grey, 
+      "Angry": Colors.red.shade300, 
+      "Tired": Colors.blueGrey, 
+      "Excited": Colors.cyanAccent, 
+      "Calm": Colors.lightBlueAccent
+    };
 
     void updateMood(String emoji, String mood) {
+      print("Selected Mood: $mood");
+      print("Selected Emoji: $emoji");
       setState(() {
         selectedEmoji = emoji;
         selectedMood = mood;
+        selectedColor = moodColors[mood]!;
       });
     }
 
     return Scaffold(
-      backgroundColor: Colors.purple.shade50, 
-      appBar: AppBar(title: Text("Emoji Mood Tracker"), centerTitle: true),
+      backgroundColor: selectedColor, 
+      appBar: AppBar(
+        title: Text(
+          "Emoji Mood Tracker", 
+          style: TextStyle(fontWeight: FontWeight.w600, fontSize: 20),
+        ), 
+        centerTitle: true,
+      ),
       body:Padding(
         padding: EdgeInsets.all(24), 
         child: Column(
@@ -70,7 +87,7 @@ class _MoodHomePageState extends State<MoodHomePage> {
                       borderRadius: BorderRadius.circular(18), 
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withAlpha(25), 
+                          color: Colors.black.withAlpha(50), 
                           blurRadius: 8, 
                           offset: Offset(2, 4),
                         )
